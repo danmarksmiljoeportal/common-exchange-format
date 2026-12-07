@@ -107,7 +107,7 @@ Cardinality is simplified to 1 for all attributes, and validation rules are used
 
 ### 5.1.2. Collection Specializations
 
-Specializations of `Collection` are defined on stancode list 1191. The following specializations are defined in CEF.
+Specializations of `Collection` are defined on stancode list 1191. The following specializations are defined in CEF. Only the codes 1–8 are valid. `SC1191:0` is not accepted.
 
 Sub sections with fields specific to specializations are added as needed.
 

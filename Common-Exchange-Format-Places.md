@@ -794,7 +794,7 @@ Value types are complex types without identity. Per DP4 they are inlined where t
 
 ## 6.1. Vandindvindingsformål (SC1194)
 
-`Vandindvindingsformål` is used by two collection specializations, but every value applies to only one of them. The valid values are therefore filtered by the `CollectionType` of the `Collection`.
+`Vandindvindingsformål` is used by two collection specializations, but every value applies to only one of them. The valid values are therefore filtered by the `CollectionType` of the `Collection`. Only the codes 1–16 are valid: the codes 1–11 for `Vandforsyningsanlæg` and the codes 12–16 for `Energianlæg`. `SC1194:0` is obsolete and is not accepted.
 
 | SC1194 | Vandindvindingsformål                             | Vandforsyningsanlæg (SC1191:1) | Energianlæg (SC1191:2) |
 | -----: | ------------------------------------------------- | :----------------------------: | :--------------------: |

@@ -354,18 +354,16 @@ Sub sections with fields specific to specializations are added as needed.
 |      5 | Palletank  | IBC tank  |             |
 
 
-`Material` is SC1129 and is restricted to the following value set (codes marked _New_ are not yet assigned in the stancode list):
+`Material` is SC1129 and is restricted to the following value set:
 
-| SC1129 | DK          | EN            | Description |
-| :----: | ----------- | ------------- | ----------- |
-|  New   | Slam        | Sludge        |             |
-|  New   | Materialer  | Materials     |             |
-|   0    | Ikke oplyst | Not specified |             |
-|   1    | Vand        | Water         |             |
-|   2    | Sediment    | Sediment      |             |
-|   3    | Biota       | Biota         |             |
-|   4    | Jord        | Soil          |             |
-|   5    | Luft        | Air           |             |
+| SC1129 | DK         | EN        | Description |
+| :----: | ---------- | --------- | ----------- |
+|   1    | Vand       | Water     |             |
+|   2    | Sediment   | Sediment  |             |
+|   4    | Jord       | Soil      |             |
+|   5    | Luft       | Air       |             |
+|   8    | Slam       | Sludge    |             |
+|   9    | Materialer | Materials |             |
 
 #### 5.2.2.10. Land Area (SC1002:41)
 

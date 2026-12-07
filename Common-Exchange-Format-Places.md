@@ -342,15 +342,15 @@ Sub sections with fields specific to specializations are added as needed.
 | StorageForm    | Oplagsform     |    SC1198    |      1      |  Not Null  | The physical form of the storage as a reference to a stancode list. Restricted to the value set below. |
 | Material       | Materiale      |    SC1129    |      1      |  Not Null  | The stored material as a reference to a stancode list. Restricted to the value set below.              |
 
-`StorageForm` is restricted to the following value set:
+`StorageForm` is SC1198 and is restricted to the following value set. Only the codes 1–5 are valid. `SC1198:0` is obsolete and is not accepted.
 
-| SC1198 | DK         | EN        | Description |
-| -----: | ---------- | --------- | ----------- |
-|      1 | Andet      | Other     |             |
-|      2 | BigBag     | BigBag    |             |
-|      3 | Bunke/Mile | Pile      |             |
-|      4 | Container  | Container |             |
-|      5 | Palletank  | IBC tank  |             |
+| SC1198 | DK         | EN           | Description                                                                                                               |
+| -----: | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+|      1 | Andet      | Other        | Used when the storage form is not covered by the storage types on the code list.                                          |
+|      2 | BigBag     | BigBag       | Large flexible bag made of heavy-duty material, with lifting straps for handling and transport of materials.              |
+|      3 | Bunke/Mile | Pile/Windrow | Material stored directly on the ground as a pile or a windrow.                                                            |
+|      4 | Container  | Container    | Material stored in a closed or open container, typically made of metal and suited for transport and temporary storage.    |
+|      5 | Palletank  | IBC tank     | Vessel mounted on a pallet and protected by an outer frame, used for storage and transport of liquids or other materials. |
 
 
 `Material` is SC1129 and is restricted to the following value set:
@@ -772,7 +772,7 @@ Every entry in the `Format` column of the tables in this document is one of the 
 | `DateTime`  | Instant per RFC 3339 (profile of ISO 8601) with time zone information. The offset is mandatory: either `Z` (UTC) or `±hh:mm`. Fractional seconds are optional. Values without an offset are not valid. Receivers compare values as instants.                                                                          | `2024-03-15T10:30:00+01:00`            |
 | `Guid`      | UUID per RFC 4122 in canonical form: 32 lowercase hexadecimal digits in groups of 8-4-4-4-12 separated by hyphens, 36 characters in total. The nil UUID is not valid.                                                                                                                                                 | `123e4567-e89b-42d3-a456-426614174000` |
 | `Url`       | Absolute URI per RFC 3986 with scheme `https` or `http`, at most 2048 characters.                                                                                                                                                                                                                                     | `https://sro.example.dk/anlaeg/42`     |
-| `SCnnnn`    | Reference to a value on stancode list `nnnn`, identified by the list number and the numeric code of the value. The value must be active in the list; obsolete values must be rejected. Code 0 (`Ej oplyst` / `Ikke oplyst`) is only accepted where the specification of the attribute explicitly allows it; otherwise it must be rejected. `SCxxxx` denotes a list that is not yet registered on stancode. The representation in a message is defined by the integration. | `SC1002:23`                            |
+| `SCnnnn`    | Reference to a value on stancode list `nnnn`, identified by the list number and the numeric code of the value. The code refers to the list as it is at the time of the exchange. The value must be either temporary or valid in the list; obsolete values are rejected on create. When an entity is read, a stored value is exchanged also when its code has become obsolete. Code 0 (`Ej oplyst` / `Ikke oplyst`) is only accepted where the specification of the attribute explicitly allows it; otherwise it must be rejected. `SCxxxx` denotes a list that is not yet registered on stancode. The representation in a message is defined by the integration. | `SC1002:23`                            |
 
 ### 5.9.3. Value Types
 

@@ -1,0 +1,4 @@
+.DS_Store
+.spec-run/
+.claude/worktrees/
+.audit/

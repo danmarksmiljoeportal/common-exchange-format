@@ -141,11 +141,10 @@ The `Facility` types that may be attached to a `Collection` depend on its `Colle
 | SuppliedProperties                 | Ejendomme som forsynes                        |   Owner[]    |    0..*     |      `OwnerType` must be Real Estate       | List of properties supplied by the facility, as real estates (BFE number). See [Owner](#54-owner-ejer).                                   |
 | Homepage                           | Hjemmeside                                    |     Url      |    0..1     |                                            | Homepage of the water supply facility                                                                                                     |
 
-`DrinkingWaterPurpose` is SC1193 with the following value set. Codes 1–8 carry a drinking water quality requirement:
+`DrinkingWaterPurpose` is SC1193 with the following value set. Only the codes 1–10 are valid. `SC1193:0` is obsolete and is not accepted. Codes 1–8 carry a drinking water quality requirement:
 
 | SC1193 | DK                                                                                                                  |
 | -----: | ------------------------------------------------------------------------------------------------------------------- |
-|      0 | Ikke oplyst                                                                                                         |
 |      1 | Alment vandforsyningsanlæg - (minimum 10 m3/dag og minimum 50 personer)                                             |
 |      2 | Alment vandforsyningsanlæg - (under 10 m3/dag eller færre end 50 personer)                                          |
 |      3 | Ikke alment vandforsyningsanlæg - (minimum 10 m3/dag og minimum 50 personer)                                        |

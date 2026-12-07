@@ -636,7 +636,7 @@ The following `Owner` specializations are defined in CEF.
 
 | Id       | DK                   | EN           | Format     | Validation | Notes                                                                     |
 | -------- | -------------------- | ------------ | ---------- | ---------- | ------------------------------------------------------------------------- |
-| SC1207:1 | Organisation         | Organization | String(10) | `dk<cvr>`  | Owner is an organization, identified by its vat.                          |
+| SC1207:1 | Organisation         | Organization | String(10) | `DK<cvr>`  | Owner is an organization, identified by its vat.                          |
 | SC1207:2 | Ejendom (BFE-nummer) | Real Estate  | String(7)  | Not Null   | Owner is a property (bestemt fast ejendom), identified by its BFE number. |
 
 The ids are the codes on stancode list SC1207 (Ejertype), where the values are named `Organisation med CVR nummer` and `Ejer med BFE nummer`. `SC1207:0 ej oplyst` is not accepted.
@@ -647,7 +647,7 @@ The contents of the Identifier attribute depends on the `OwnerType` of the owner
 
 |  OwnerType   |   Format   | Description                                                                                                    |
 | :----------: | :--------: | -------------------------------------------------------------------------------------------------------------- |
-| Organization | String(10) | The identifier of the organization is its vat. Format is `dk<cvr>`.                                            |
+| Organization | String(10) | The identifier of the organization is its vat. Format is `DK<cvr>`, with the country code in upper case.       |
 | Real Estate  | String(7)  | The identifier of the property is its BFE number. Format and length are defined by the authoritative register. |
 
 ## 5.5. Location (Placering)

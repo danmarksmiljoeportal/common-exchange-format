@@ -658,14 +658,14 @@ The contents of the Identifier attribute depends on the `OwnerType` of the owner
 
 ### 5.5.1. Coordinate System
 
-The following coordinate systems are supported
+The following coordinate systems are supported. They are the codes 1–4 on stancode list 1197, where the name of a code is its EPSG code. EPSG 32624 (`SC1197:5`) is on the list and is not supported.
 
-| EPSG code | Description |
-| --------- | ----------- |
-| 25831     | UTM31ETRS89 |
-| 25832     | UTM32ETRS89 |
-| 25833     | UTM33ETRS89 |
-| 4326      | WGS84 (L/B) |
+| EPSG code | SC1197 | Description      |
+| --------- | -----: | ---------------- |
+| 25831     |      1 | UTM31EUREF89     |
+| 25832     |      2 | UTM32EUREF89     |
+| 25833     |      3 | UTM33EUREF89     |
+| 4326      |      4 | WGS84 (long/lat) |
 
 ### 5.5.2. Coordinate Method
 

@@ -458,7 +458,7 @@ Only the `FacilityType` values marked `X` below may be attached to a `Collection
 
 ## 5.3. Measurement Point (Målested)
 
-:::mermaid
+``` mermaid
 classDiagram
     direction TB
 
@@ -473,8 +473,7 @@ classDiagram
     Measurement Point <|-- Line
     Measurement Point <|-- Area
     Measurement Point <|-- Intake
-
-:::
+```
 
 ### 5.3.1. Measurement Point Common Attributes
 

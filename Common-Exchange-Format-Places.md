@@ -2,7 +2,7 @@
 type: Integration Specification
 tags: [mimer, cef, steder, samlinger]
 status: draft
-version: v20261127
+version: v20261207
 ---
 
 Common exchange format for `Stedmodel`
@@ -395,18 +395,18 @@ Sub sections with fields specific to specializations are added as needed.
 
 `Extent` is not exchanged for this specialization, as a pipe is a line and not a polygon.
 
-`PipeContent` is restricted to the following value set (codes marked _New_ are not yet assigned in the stancode list):
+`PipeContent` is restricted to the following value set:
 
 | SC1073 | Value (DK)            |
 | :----: | --------------------- |
-|  New   | Kemisk produkt        |
-|  New   | Tag- og overfladevand |
-|  New   | Husspildevand         |
 |   5    | Industrispildevand    |
 |   8    | Filterskyllevand      |
 |   9    | Vejvand               |
 |   11   | Kølevand              |
 |   18   | Perkolat              |
+|   26   | Kemisk produkt        |
+|   27   | Tag- og overfladevand |
+|   28   | Husspildevand         |
 
 #### 5.2.2.13. Remediation Treatment Plant (SC1002:44)
 

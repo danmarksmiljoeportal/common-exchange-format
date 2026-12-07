@@ -9,9 +9,7 @@ Common exchange format for `Stedmodel`
 
 # 1. Purpose
 
-This document defines terms and data model for a common exchange format to be used when exchanging data about places and examinations (stedmodel og undersøgelser). Domain terms are defined in the [Domain Description](/Mimer/Domain-Description), which is the master for terms. Attribute names (code names) in this document may differ from the domain term; the DK column and the descriptions use the domain term.
-
-Open issues and suggested improvements for this document are listed in [Common Exchange Format – Open Issues](/Mimer/Common-Exchange-Format/Common-Exchange-Format-Open-Issues).
+This document defines terms and data model for a common exchange format to be used when exchanging data about places and examinations (stedmodel og undersøgelser). Attribute names (code names) in this document may differ from the domain term; the DK column and the descriptions use the domain term.
 
 The document does not specify interface protocols, transport mechanisms or message formats. The document is intended to be used as a reference for the design of such protocols, mechanisms and formats.
 
@@ -243,7 +241,7 @@ Sub sections with fields specific to specializations are added as needed.
 | 1      | Vandløb                 | Stream                      | Gruppering af målesteder i vandløb                                                                                    |
 | 2      | Sø                      | Lake                        | Gruppering af målesteder i sø                                                                                         |
 | 19     | Hav                     | Sea                         | Gruppering af målesteder på havet.                                                                                    |
-| 23     | Boring                  | Well                        | Boring omfattet af Brøndborebekendtgørelsen. Omdøbt fra _Grundvandsboring_ jf. ADR0007                                |
+| 23     | Boring                  | Well                        | Boring omfattet af Brøndborebekendtgørelsen. Omdøbt fra _Grundvandsboring_                                            |
 | 31     | Hydrometri              | Hydrometry                  | Loggerstationer i vandløb                                                                                             |
 | 32     | Marin Loggerstation     | Marine Logger Station       | Loggerstationer på havet                                                                                              |
 | 33     | Jordvandsstation        | Soil Water Station          | Samling af sugespidser eller sugeceller til måling af jordvand i den umættede zone                                    |
@@ -433,7 +431,6 @@ Sub sections with fields specific to specializations are added as needed.
 - `Subtype` on a `Facility` is a reference to `SC1002`, the same list as `FacilityType`. `SC1196` is the subtype list of a `Measurement Point` and is not used on a `Facility`.
 - `Subtype` is exchanged for `Stream`, `Lake`, `Sea` and `Hydrometry`. It is required for `Hydrometry`. For the other three, a message may leave it out, and the default given in the table of the specialization is stored. A facility read from Mimer always has a value.
 - A value outside the value set of the specialization must be rejected. Code 0 Ej oplyst is allowed for `Stream` and `Sea` only.
-- The value sets per facility type are shown side by side in [Facilities Data Model, Subtypes](/Mimer/Specification/Facilities/Facilities-Data-Model#151-subtypes-(undertype)). That page is the source.
 
 ### 5.2.3. Allowed Facility Types per Collection Type
 
@@ -506,13 +503,13 @@ Sub sections with fields specific to specializations are added as needed.
 |      4 | Linje                   | Line                                | A horizontal linear object with a start and an end coordinate, representing the stretch along which measurements are made.                                                                                                           |
 |      5 | Areal                   | Area                                | An area object defined by a polygon delimiting the area where measurements are made.                                                                                                                                                 |
 |      6 | Boringsindtag           | Well Intake                         | A depth interval in a well from which water is extracted from a specific aquifer. Defined by depth and screen setting. Registered and maintained in the GEUS well register.                                                          |
-|     Ny | Borehul                 | Borehole                            | The vertical "hole in the ground" in a well, where e.g. soil chemistry is registered. New type, created on stancode list 1195 through a change request (MST-1). It has no code yet.                                                  |
+|     Ny | Borehul                 | Borehole                            | The vertical "hole in the ground" in a well, where e.g. soil chemistry is registered. New type, created on stancode list 1195 through a change request. It has no code yet.                                                          |
 
 - `SC1195:0 Ikke oplyst` and `SC1196:0 Ikke oplyst` are obsolete in the stancode lists and are not exchanged.
 
 `Measurement Point without Reference` and `Borehole` have no type specific attributes and are exchanged with the common attributes only.
 
-The `Type` values that may be used on a `Facility` depend on its `FacilityType`. On a `Facility` of type Well (SC1002:23) only `Well Intake` and `Borehole` may be used (MST-1).
+The `Type` values that may be used on a `Facility` depend on its `FacilityType`. On a `Facility` of type Well (SC1002:23) only `Well Intake` and `Borehole` may be used.
 
 ### 5.3.3. Point (Punkt)
 

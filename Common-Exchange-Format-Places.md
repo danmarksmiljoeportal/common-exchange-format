@@ -649,12 +649,13 @@ The contents of the Identifier attribute depends on the `OwnerType` of the owner
 
 ## 5.5. Location (Placering)
 
-| Attribute (EN)   | Attribute (DK)  | Format | Decimals | Cardinality | Validation | Description                                                                 |
-| ---------------- | --------------- | :----: | :------: | :---------: | :--------: | --------------------------------------------------------------------------- |
-| EPSG             | EPSG            |  EPSG  |    -     |      1      |  Not Null  | EPSG code of the coordinate system used for the location of the collection. |
-| X                | X               | Double |    6     |      1      |  Not Null  | Decimal X coordinate for the location of the collection                     |
-| Y                | Y               | Double |    6     |      1      |  Not Null  | Decimal Y coordinate for the location of the collection                     |
-| CoordinateMethod | Koordinatmetode | SC1199 |    -     |      1      |  Not Null  | Stancode reference for the method used to obtain the location coordinates   |
+| Attribute (EN)          | Attribute (DK)           | Format | Decimals | Cardinality |  Validation   | Description                                                                                          |
+| ----------------------- | ------------------------ | :----: | :------: | :---------: | :-----------: | ---------------------------------------------------------------------------------------------------- |
+| EPSG                    | EPSG                     |  EPSG  |    -     |      1      |   Not Null    | EPSG code of the coordinate system used for the location of the collection.                          |
+| X                       | X                        | Double |    6     |      1      |   Not Null    | Decimal X coordinate for the location of the collection                                              |
+| Y                       | Y                        | Double |    6     |      1      |   Not Null    | Decimal Y coordinate for the location of the collection                                              |
+| CoordinateMethod        | Koordinatmetode          | SC1199 |    -     |      1      |   Not Null    | Stancode reference for the method used to obtain the location coordinates                            |
+| HorizontalPrecision (m) | Horisontal præcision (m) | Double |    6     |    0..1     | 0<=x<=10000   | Uncertainty of the X and Y coordinates in metres. Not exchanged for the location of a collection.    |
 
 ### 5.5.1. Coordinate System
 
@@ -782,7 +783,7 @@ Value types are complex types without identity. Per DP4 they are inlined where t
 | -------------------------------------------- | ------------------------------------------------------------------------------ |
 | `Owner`                                      | Owner of an entity, or an organization or real estate in another role.         |
 | `OwnerType`                                  | Reference to the specialization of an `Owner`.                                 |
-| `Location`                                   | Coordinate pair with coordinate system and coordinate method.                  |
+| `Location`                                   | Coordinate pair with coordinate system, coordinate method and precision.       |
 | `Kote`                                       | Measured level with the date it was measured.                                  |
 | `WellFixedPoint`                             | Level of the well fixed point in force, with a description.                    |
 | `MeasurementPointLevel`                      | Level of a _pejlepunkt_ on a well intake, with the period it is in use.        |

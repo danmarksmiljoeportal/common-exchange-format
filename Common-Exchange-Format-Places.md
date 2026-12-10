@@ -278,6 +278,8 @@ Sub sections with fields specific to specializations are added as needed.
 | Fixed point    | Fikspunkt      |  Kote  |    0..1     | Date <= now() | Level of the hydrometry station fixed point. |
 | Subtype        | Undertype      | SC1002 |      1      |   Not Null    | The subtype of the facility. Restricted to `SC1002:1` Vandløb, `SC1002:2` Sø, `SC1002:5` Dræn and `SC1002:22` Pumpestation. |
 
+`Lokalitetstype` from Vanda Classic is exchanged as `Subtype`.
+
 #### 5.2.2.3. Stream (SC1002:1)
 
 | Attribute (EN)       | Attribute (DK)        |   Format    | Cardinality | Validation | Description                                                                                                                                                          |
@@ -287,6 +289,8 @@ Sub sections with fields specific to specializations are added as needed.
 | DistanceToOutlet (m) | Afstand til udløb (m) |   Double    |    0..1     |    >= 0    | Distance from the facility to the outlet of the stream. Unit is meters.                                                                                              |
 
 `Subtype` on `Stream` is restricted to these values on `SC1002`: 0 Ej oplyst, 1 Vandløb, 2 Sø, 4 Kilder, 5 Dræn, 6 Landområde, 7 Jord, 9 Dambrug, 10 Punktudledning, 11 Vandindtag, 13 Strækning i et vandløb, 14 Grundvand, 15 Sø-bassin, 17 Punkt i fjord, 18 Havn, 19 Hav and 21 Udløb.
+
+`Lokalitetstype` from Vanda Classic is exchanged as `Subtype`.
 
 #### 5.2.2.4. Lake (SC1002:2)
 
@@ -499,13 +503,13 @@ Sub sections with fields specific to specializations are added as needed.
 |      4 | Linje                   | Line                                | A horizontal linear object with a start and an end coordinate, representing the stretch along which measurements are made.                                                                                                           |
 |      5 | Areal                   | Area                                | An area object defined by a polygon delimiting the area where measurements are made.                                                                                                                                                 |
 |      6 | Boringsindtag           | Well Intake                         | A depth interval in a well from which water is extracted from a specific aquifer. Defined by depth and screen setting. Registered and maintained in the GEUS well register.                                                          |
-|     Ny | Borehul                 | Borehole                            | The vertical "hole in the ground" in a well, where e.g. soil chemistry is registered. New type, created on stancode list 1195 through a change request. It has no code yet.                                                          |
+|      7 | Borehul                 | Borehole                            | The vertical "hole in the ground" in a well, where e.g. soil chemistry is registered. New type, created on stancode list 1195 on 2026-12-01.                                                                                        |
 
 - `SC1195:0 Ikke oplyst` and `SC1196:0 Ikke oplyst` are obsolete in the stancode lists and are not exchanged.
 
 `Measurement Point without Reference` and `Borehole` have no type specific attributes and are exchanged with the common attributes only.
 
-The `Type` values that may be used on a `Facility` depend on its `FacilityType`. On a `Facility` of type Well (SC1002:23) only `Well Intake` and `Borehole` may be used.
+The `Type` values that may be used on a `Facility` depend on its `FacilityType`. On a `Facility` of type Well (SC1002:23) only `Measurement Point without Reference`, `Well Intake` and `Borehole` may be used. The allowed values for every `FacilityType` are in section 5.3.8.
 
 ### 5.3.3. Point (Punkt)
 
@@ -553,66 +557,67 @@ A `Line` is horizontal. Inclined lines with angle registration are not part of t
 
 Only the `Type` values marked `X` below may be used for a `Measurement Point` on a `Facility` of the given `FacilityType`.
 
-| SC1002 | Facility Type               | Without Reference (SC1195:1) | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) | Borehole (new) |
-| -----: | --------------------------- | :--------------------------: | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: | :------------: |
-|      1 | Stream                      |              -               |        X         |         -          |        X        |        X        |           -            |       -        |
-|      2 | Lake                        |              -               |        X         |         -          |        X        |        X        |           -            |       -        |
-|     19 | Sea                         |              -               |        X         |         -          |        X        |        X        |           -            |       -        |
-|     23 | Well                        |              -               |        -         |         -          |        -        |        -        |           X            |       X        |
-|     31 | Hydrometry                  |              -               |        X         |         -          |        X        |        -        |           -            |       -        |
-|     32 | Marine Logger Station       |              -               |        X         |         -          |        X        |        -        |           -            |       -        |
-|     33 | Soil Water Station          |              -               |        X         |         -          |        -        |        -        |           -            |       -        |
-|     35 | Distribution Network        |              -               |        X         |         X          |        -        |        -        |           -            |       -        |
-|     36 | Water Treatment Plant       |              -               |        X         |         -          |        -        |        -        |           -            |       -        |
-|     37 | Wellfield                   |              -               |        X         |         -          |        -        |        -        |           -            |       -        |
-|     38 | Spring                      |              -               |        X         |         -          |        -        |        -        |           -            |       -        |
-|     39 | Landfill Units              |              -               |        X         |         -          |        -        |        -        |           -            |       -        |
-|     40 | Storage on Land             |              X               |        X         |         -          |        X        |        X        |           -            |       -        |
-|     41 | Land Area                   |              X               |        X         |         -          |        X        |        X        |           -            |       -        |
-|     42 | Building                    |              X               |        X         |         -          |        X        |        X        |           -            |       -        |
-|     43 | Pipe / Conduit              |              X               |        X         |         -          |        X        |        -        |           -            |       -        |
-|     44 | Remediation Treatment Plant |              X               |        X         |         -          |        -        |        X        |           -            |       -        |
+| SC1002 | Facility Type               | Without Reference (SC1195:1) | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) | Borehole (SC1195:7) |
+| -----: | --------------------------- | :--------------------------: | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: | :-----------------: |
+|      1 | Stream                      | - | X | - | X | X | - | - |
+|      2 | Lake                        | - | X | - | X | X | - | - |
+|     19 | Sea                         | - | X | - | X | X | - | - |
+|     23 | Well                        | X | - | - | - | - | X | X |
+|     31 | Hydrometry                  | - | X | - | X | - | - | - |
+|     32 | Marine Logger Station       | - | X | - | X | - | - | - |
+|     33 | Soil Water Station          | - | X | - | - | - | - | - |
+|     35 | Distribution Network        | - | X | X | - | - | - | - |
+|     36 | Water Treatment Plant       | - | X | - | - | - | - | - |
+|     37 | Wellfield                   | - | X | - | - | - | - | - |
+|     38 | Spring                      | - | X | - | - | - | - | - |
+|     39 | Landfill Units              | - | X | - | - | - | - | - |
+|     40 | Storage on Land             | X | X | - | X | X | - | - |
+|     41 | Land Area                   | X | X | - | X | X | - | - |
+|     42 | Building                    | X | X | - | X | X | - | - |
+|     43 | Pipe / Conduit              | X | X | - | X | - | - | - |
+|     44 | Remediation Treatment Plant | X | X | X | - | X | - | - |
 
 ### 5.3.9. Allowed Subtypes per (Measurement Point) Type
 
 The `Subtype` (`SC1196`) that may be assigned to a `Measurement Point` (`SC1195`) is further constrained by its (Measurement Point) `Type`. Only the combinations marked `X` below may be exchanged.
 
-Allowed subtypes for `Borehole` are not yet defined.
+Subtypes 8 `B#`, 9 `B#_SKRÅ` and 10 `B#_STYRET` are used on measurement points that originate at GEUS. A `Measurement Point` with one of these subtypes cannot be created in Mimer.
 
-| SC1196 | Subtype   | Without Reference (SC1195:1) | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) |
-| -----: | --------- | :--------------------------: | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: |
-|      1 | TH_F#     |              -               |        X         |         -          |        -        |        -        |           -            |
-|      2 | TH_L#     |              -               |        X         |         -          |        -        |        -        |           -            |
-|      3 | TH_VV#    |              -               |        X         |         -          |        -        |        -        |           -            |
-|      4 | TH_I#     |              -               |        X         |         -          |        -        |        -        |           -            |
-|      5 | DEP#      |              -               |        X         |         -          |        -        |        -        |           -            |
-|      6 | A#        |              X               |        X         |         X          |        -        |        ?        |           -            |
-|      7 | F#        |              -               |        X         |         -          |        -        |        -        |           -            |
-|      8 | B#        |              -               |        X         |         -          |        -        |        -        |           X            |
-|      9 | B#_SKRÅ   |              -               |        X         |         -          |        -        |        -        |           -            |
-|     10 | B#_STYRET |              -               |        X         |         -          |        -        |        -        |           -            |
-|     11 | BLIND#    |              X               |        -         |         X          |        -        |        -        |           -            |
-|     12 | BP#       |              -               |        X         |         -          |        X        |        X        |           X            |
-|     13 | KP#       |              -               |        X         |         -          |        X        |        -        |           X            |
-|     14 | OPL#      |              X               |        X         |         X          |        -        |        X        |           X            |
-|     15 | JP#       |              -               |        X         |         -          |        -        |        -        |           -            |
-|     16 | O#        |              -               |        X         |         -          |        -        |        -        |           -            |
-|     17 | OBL#      |              -               |        -         |         -          |        X        |        X        |           -            |
-|     18 | MP#       |              -               |        X         |         -          |        -        |        -        |           -            |
-|     19 | PL#       |              -               |        X         |         -          |        -        |        -        |           -            |
-|     20 | IL#       |              -               |        X         |         -          |        -        |        -        |           -            |
-|     21 | ILREF#    |              -               |        X         |         X          |        -        |        -        |           -            |
-|     22 | LS#       |              -               |        X         |         -          |        -        |        -        |           -            |
-|     23 | UL#       |              -               |        X         |         X          |        -        |        -        |           -            |
-|     24 | ULREF#    |              -               |        X         |         X          |        -        |        -        |           -            |
-|     25 | VA#       |              ?               |        X         |         -          |        X        |        X        |           -            |
-|     26 | PV#       |              -               |        X         |         -          |        -        |        -        |           X            |
-|     27 | SK#       |              ?               |        X         |         ?          |        X        |        X        |           -            |
-|     28 | SP#       |              -               |        X         |         -          |        ?        |        ?        |           -            |
-|     29 | SL#       |              -               |        X         |         -          |        X        |        X        |           -            |
-|     30 | BF#       |              -               |        X         |         X          |        X        |        X        |           -            |
-|     31 | BA#       |              X               |        X         |         -          |        ?        |        X        |           -            |
-|     32 | M#        |              X               |        X         |         X          |        X        |        X        |           X            |
+| SC1196 | Subtype   | Without Reference (SC1195:1) | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) | Borehole (SC1195:7) |
+| -----: | --------- | :--------------------------: | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: | :-----------------: |
+|      1 | TH_F#     |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
+|      2 | TH_L#     |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
+|      3 | TH_VV#    |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
+|      4 | TH_I#     |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
+|      5 | DEP#      |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|      6 | A#        |              X               |        X         |         X          |        -        |        -        |           -            |          -          |
+|      7 | F#        |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
+|      8 | B#        |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
+|      9 | B#_SKRÅ   |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
+|     10 | B#_STYRET |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
+|     11 | BLIND#    |              X               |        -         |         X          |        -        |        -        |           -            |          -          |
+|     12 | BP#       |              -               |        X         |         -          |        X        |        X        |           -            |          -          |
+|     13 | KP#       |              -               |        X         |         -          |        X        |        -        |           -            |          -          |
+|     14 | OPL#      |              X               |        X         |         -          |        -        |        X        |           -            |          -          |
+|     15 | JP#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|     16 | O#        |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|     17 | OBL#      |              -               |        -         |         -          |        X        |        X        |           -            |          -          |
+|     18 | MP#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|     19 | PL#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|     20 | IL#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|     21 | ILREF#    |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
+|     22 | LS#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|     23 | UL#       |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
+|     24 | ULREF#    |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
+|     25 | VA#       |              X               |        X         |         -          |        X        |        X        |           -            |          -          |
+|     26 | PV#       |              -               |        X         |         -          |        -        |        -        |           X            |          -          |
+|     27 | SK#       |              X               |        X         |         -          |        X        |        X        |           -            |          -          |
+|     28 | SP#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+|     29 | SL#       |              -               |        X         |         -          |        X        |        X        |           -            |          -          |
+|     30 | BF#       |              -               |        X         |         -          |        X        |        X        |           -            |          -          |
+|     31 | BA#       |              X               |        X         |         X          |        -        |        X        |           -            |          -          |
+|     32 | M#        |              X               |        X         |         X          |        X        |        X        |           X            |          -          |
+|     33 | GR#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
 
 ## 5.4. Owner (Ejer)
 
@@ -670,27 +675,20 @@ The following coordinate systems are supported. They are the codes 1–4 on stan
 
 ### 5.5.2. Coordinate Method
 
-The following coordinates methods are supported. 
+The following coordinate methods are supported. They are the codes on stancode list 1199 that can be chosen in Mimer. The other codes on the list are not accepted: 0, 4, 7, 9–14, 19, 20 and 22 are obsolete, and 21 Landinspektør is valid on the list but is not used.
 
 | SC1199 | DK                                                | EN                                                  |
 | -----: | ------------------------------------------------- | --------------------------------------------------- |
 |      1 | GPS-RTK (Differential-GPS med RTK)                | GPS-RTK (Differential GPS with RTK)                 |
 |      2 | GPS-DGPS (Differential Global Positioning System) | GPS-DGPS (Differential Global Positioning System)   |
 |      3 | GPS indbygget i telefon, tablet, ur o.l.          | GPS built into phone, tablet, watch, etc.           |
-|      4 | GPS - De første generationer                      | GPS - first generations                             |
 |      5 | Relativ indmåling (Totalstation)                  | Relative survey (total station)                     |
 |      6 | Ortofoto                                          | Orthophoto                                          |
-|      7 | Luftfoto                                          | Aerial photo                                        |
 |      8 | Skærmkort                                         | Screen map                                          |
-|      9 | KMS' første digitale kort                         | KMS' first digital map                              |
-|     10 | Teknisk grundkort TK1-3                           | Technical base map TK1-3                            |
-|     11 | Digitaliseret på koordinatbord                    | Digitised on digitising table                       |
-|     12 | 4 cm kort (fysisk kort)                           | 4 cm map (physical map)                             |
-|     13 | Topografisk kort over DK 1:10.000                 | Topographic map of Denmark 1:10,000                 |
-|     14 | GEUS aflæst udfra skitse                          | Read by GEUS from sketch                            |
 |     15 | Målebånd og efterfølgende digitalisering          | Tape measure and subsequent digitisation            |
 |     16 | Placering ud fra adresse                          | Placement based on address                          |
 |     17 | Centerkoordinat af kortlagt jordforureningsflade  | Centre coordinate of mapped soil contamination area |
+|     18 | Planlagt koordinatsætning                         | Planned coordinate setting                          |
 
 >EN values are machine translations of the DK values. They are not part of the stancode list and may change without notice.
 
@@ -818,7 +816,7 @@ Value types are complex types without identity. Per DP4 they are inlined where t
 
 ## 6.2. Puljetype, Type af overvågningsnet og Projekttype (SC1192)
 
-`SC1192` is used by three collection specializations through three attributes. Every value belongs to exactly one of the three value sets, so the valid values are filtered by the `CollectionType` of the `Collection`.
+`SC1192` is used by three collection specializations through three attributes. Every value belongs to exactly one of the three value sets, so the valid values are filtered by the `CollectionType` of the `Collection`. Only the codes 1–19 are valid. `SC1192:0` is obsolete and is not accepted.
 
 | SC1192 | Værdi                                                      | Puljetype (SC1191:4) | Type af overvågningsnet (SC1191:5) | Projekttype (SC1191:7) |
 | -----: | ---------------------------------------------------------- | :------------------: | :--------------------------------: | :--------------------: |
@@ -844,7 +842,7 @@ Value types are complex types without identity. Per DP4 they are inlined where t
 
 ## 6.3. Undertype (SC1196)
 
-`Undertype` is the sub-specialization of a `Measurement Point`. The valid values are filtered by the `Type` of the `Measurement Point`. The descriptions are translated from the stancode descriptions as of 2026-11-29.
+`Undertype` is the sub-specialization of a `Measurement Point`. The valid values are filtered by the `Type` of the `Measurement Point`. The descriptions are translated from the stancode descriptions as of 2026-12-09.
 
 | SC1196 | Prefix    | EN Description                                                                                |
 | -----: | --------- | --------------------------------------------------------------------------------------------- |
@@ -855,9 +853,9 @@ Value types are complex types without identity. Per DP4 they are inlined where t
 |      5 | DEP#      | Leachate sampling tap                                                                         |
 |      6 | A#        | Remediation plant (internal sampling taps and outlet)                                         |
 |      7 | F#        | Measurement point with high-frequency data logging at depth (continuous data, e.g. in a sounding) |
-|      8 | B#        | Well with/without intake and with/without intact cores                                        |
+|      8 | B#        | Well with/without intake and with/without intact cores (displacement well and ordinary well)                                        |
 |      9 | B#_SKRÅ   | Wells drilled at an angle (not a vertical well)                                               |
-|     10 | B#_STYRET | Directionally drilled (steered) wells                                                         |
+|     10 | B#_STYRET | Directionally drilled (steered) wells, i.e. where the direction of the drill head is steered during drilling                                                         |
 |     11 | BLIND#    | Blank sample - linked to examinations performed at other sampling points                      |
 |     12 | BP#       | Bottom sampling point (from excavation)                                                       |
 |     13 | KP#       | Edge sampling point (from excavation)                                                         |
@@ -880,3 +878,4 @@ Value types are complex types without identity. Per DP4 they are inlined where t
 |     30 | BF#       | Biota - phyto sampling point (e.g. tree cores, grass, plant roots)                            |
 |     31 | BA#       | Biota - animal sampling point (e.g. cows, earthworms)                                         |
 |     32 | M#        | Material sampling point                                                                       |
+|     33 | GR#       | Groundwater nest (collection point for suction cells)                                         |

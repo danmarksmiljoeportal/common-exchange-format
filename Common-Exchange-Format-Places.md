@@ -338,13 +338,13 @@ Sub sections with fields specific to specializations are added as needed.
 
 #### 5.2.2.9. Storage on Land (SC1002:40)
 
-| Attribute (EN) | Attribute (DK) |    Format    | Cardinality | Validation | Description                                                                                            |
-| -------------- | -------------- | :----------: | :---------: | :--------: | ------------------------------------------------------------------------------------------------------ |
-| Extent         | Udbredelse     | MultiPolygon |    0..1     |            | Boundary of the storage. Defaults to the boundary of the cadastre.                                     |
-| Address        | Adresse        |   Address    |      1      |  Not Null  | Address of the storage. Must be a Danish address.                                                      |
-| Cadastre       | Matrikel       | String(256)  |      1      |  Not Null  | Cadastral number of the property the storage is placed on.                                             |
-| StorageForm    | Oplagsform     |    SC1198    |      1      |  Not Null  | The physical form of the storage as a reference to a stancode list. Restricted to the value set below. |
-| Material       | Materiale      |    SC1129    |      1      |  Not Null  | The stored material as a reference to a stancode list. Restricted to the value set below.              |
+| Attribute (EN)  | Attribute (DK)  |    Format    | Cardinality | Validation | Description                                                                                            |
+| --------------- | --------------- | :----------: | :---------: | :--------: | ------------------------------------------------------------------------------------------------------ |
+| Extent          | Udbredelse      | MultiPolygon |    0..1     |            | Boundary of the storage. Defaults to the boundary of the cadastre.                                     |
+| Address         | Adresse         |   Address    |      1      |  Not Null  | Address of the storage. Must be a Danish address.                                                      |
+| Cadastre        | Matrikel        | String(256)  |      1      |  Not Null  | Cadastral number of the property the storage is placed on.                                             |
+| StorageForm     | Oplagsform      |    SC1198    |      1      |  Not Null  | The physical form of the storage as a reference to a stancode list. Restricted to the value set below. |
+| StorageMaterial | Oplagsmateriale |    SC1129    |      1      |  Not Null  | The stored material as a reference to a stancode list. Restricted to the value set below.              |
 
 `StorageForm` is SC1198 and is restricted to the following value set. Only the codes 1–5 are valid. `SC1198:0` is obsolete and is not accepted.
 
@@ -357,7 +357,7 @@ Sub sections with fields specific to specializations are added as needed.
 |      5 | Palletank  | IBC tank     | Vessel mounted on a pallet and protected by an outer frame, used for storage and transport of liquids or other materials. |
 
 
-`Material` is SC1129 and is restricted to the following value set:
+`StorageMaterial` is SC1129 and is restricted to the following value set:
 
 | SC1129 | DK         | EN        | Description |
 | :----: | ---------- | --------- | ----------- |

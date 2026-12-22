@@ -503,11 +503,11 @@ Sub sections with fields specific to specializations are added as needed.
 |      4 | Linje                   | Line                                | A horizontal linear object with a start and an end coordinate, representing the stretch along which measurements are made.                                                                                                           |
 |      5 | Areal                   | Area                                | An area object defined by a polygon delimiting the area where measurements are made.                                                                                                                                                 |
 |      6 | Boringsindtag           | Well Intake                         | A depth interval in a well from which water is extracted from a specific aquifer. Defined by depth and screen setting. Registered and maintained in the GEUS well register.                                                          |
-|      7 | Borehul                 | Borehole                            | The vertical "hole in the ground" in a well, where e.g. soil chemistry is registered. New type, created on stancode list 1195 on 2026-12-01.                                                                                        |
+|      7 | Borehul                 | Borehole                            | The vertical "hole in the ground" in a well, where e.g. soil chemistry is registered. Registered and maintained in the GEUS well register. New type, created on stancode list 1195 on 2026-12-01.                                  |
 
 - `SC1195:0 Ikke oplyst` and `SC1196:0 Ikke oplyst` are obsolete in the stancode lists and are not exchanged.
 
-`Measurement Point without Reference` and `Borehole` have no type specific attributes and are exchanged with the common attributes only.
+`Measurement Point without Reference` and `Borehole` have no type specific attributes and are exchanged with the common attributes only. A `Borehole` is created by GEUS from the well register, as a `Well Intake` is. A `Measurement Point without Reference` on a Well is not in the well register. It is created in Mimer.
 
 The `Type` values that may be used on a `Facility` depend on its `FacilityType`. On a `Facility` of type Well (SC1002:23) only `Measurement Point without Reference`, `Well Intake` and `Borehole` may be used. The allowed values for every `FacilityType` are in section 5.3.8.
 

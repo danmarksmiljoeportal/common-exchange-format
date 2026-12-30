@@ -2,7 +2,7 @@
 type: Integration Specification
 tags: [mimer, cef, steder, samlinger]
 status: draft
-version: v20261207
+version: v20261230
 ---
 
 Common exchange format for `Stedmodel`
@@ -468,7 +468,6 @@ classDiagram
     }
 
     %% --- Inheritance: geometry specializations of the measurement point ---
-    Measurement Point <|-- WithoutReference
     Measurement Point <|-- Point
     Measurement Point <|-- Address
     Measurement Point <|-- Line
@@ -497,7 +496,6 @@ Sub sections with fields specific to specializations are added as needed.
 
 | SC1195 | DK                      | EN                                  | Description                                                                                                                                                                                                                          |
 | -----: | ----------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|      1 | Målested uden reference | Measurement Point without Reference | No geographic or physical reference. Does not represent an actual physical location, and attached measurements are not used to assess environmental state. Used solely for blind samples, control samples and equipment calibration. |
 |      2 | Punkt                   | Point                               | A geographic point with an X/Y coordinate and optionally a level reference, e.g. a point in a stream or an indoor-air sampling point.                                                                                                |
 |      3 | Adresse                 | Address                             | A geographic point identified by an address, with derived X/Y and optionally a level reference.                                                                                                                                      |
 |      4 | Linje                   | Line                                | A horizontal linear object with a start and an end coordinate, representing the stretch along which measurements are made.                                                                                                           |
@@ -507,9 +505,9 @@ Sub sections with fields specific to specializations are added as needed.
 
 - `SC1195:0 Ikke oplyst` and `SC1196:0 Ikke oplyst` are obsolete in the stancode lists and are not exchanged.
 
-`Measurement Point without Reference` and `Borehole` have no type specific attributes and are exchanged with the common attributes only. A `Borehole` is created by GEUS from the well register, as a `Well Intake` is. A `Measurement Point without Reference` on a Well is not in the well register. It is created in Mimer.
+A `Borehole` has no type specific attributes and is exchanged with the common attributes only. It is created by GEUS from the well register, as a `Well Intake` is.
 
-The `Type` values that may be used on a `Facility` depend on its `FacilityType`. On a `Facility` of type Well (SC1002:23) only `Measurement Point without Reference`, `Well Intake` and `Borehole` may be used. The allowed values for every `FacilityType` are in section 5.3.8.
+The `Type` values that may be used on a `Facility` depend on its `FacilityType`. On a `Facility` of type Well (SC1002:23) only `Well Intake` and `Borehole` may be used. The allowed values for every `FacilityType` are in section 5.3.8.
 
 ### 5.3.3. Point (Punkt)
 
@@ -557,25 +555,25 @@ A `Line` is horizontal. Inclined lines with angle registration are not part of t
 
 Only the `Type` values marked `X` below may be used for a `Measurement Point` on a `Facility` of the given `FacilityType`.
 
-| SC1002 | Facility Type               | Without Reference (SC1195:1) | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) | Borehole (SC1195:7) |
-| -----: | --------------------------- | :--------------------------: | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: | :-----------------: |
-|      1 | Stream                      | - | X | - | X | X | - | - |
-|      2 | Lake                        | - | X | - | X | X | - | - |
-|     19 | Sea                         | - | X | - | X | X | - | - |
-|     23 | Well                        | X | - | - | - | - | X | X |
-|     31 | Hydrometry                  | - | X | - | X | - | - | - |
-|     32 | Marine Logger Station       | - | X | - | X | - | - | - |
-|     33 | Soil Water Station          | - | X | - | - | - | - | - |
-|     35 | Distribution Network        | - | X | X | - | - | - | - |
-|     36 | Water Treatment Plant       | - | X | - | - | - | - | - |
-|     37 | Wellfield                   | - | X | - | - | - | - | - |
-|     38 | Spring                      | - | X | - | - | - | - | - |
-|     39 | Landfill Units              | - | X | - | - | - | - | - |
-|     40 | Storage on Land             | X | X | - | X | X | - | - |
-|     41 | Land Area                   | X | X | - | X | X | - | - |
-|     42 | Building                    | X | X | - | X | X | - | - |
-|     43 | Pipe / Conduit              | X | X | - | X | - | - | - |
-|     44 | Remediation Treatment Plant | X | X | X | - | X | - | - |
+| SC1002 | Facility Type               | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) | Borehole (SC1195:7) |
+| -----: | --------------------------- | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: | :-----------------: |
+|      1 | Stream                      | X | - | X | X | - | - |
+|      2 | Lake                        | X | - | X | X | - | - |
+|     19 | Sea                         | X | - | X | X | - | - |
+|     23 | Well                        | - | - | - | - | X | X |
+|     31 | Hydrometry                  | X | - | X | - | - | - |
+|     32 | Marine Logger Station       | X | - | X | - | - | - |
+|     33 | Soil Water Station          | X | - | - | - | - | - |
+|     35 | Distribution Network        | X | X | - | - | - | - |
+|     36 | Water Treatment Plant       | X | - | - | - | - | - |
+|     37 | Wellfield                   | X | - | - | - | - | - |
+|     38 | Spring                      | X | - | - | - | - | - |
+|     39 | Landfill Units              | X | - | - | - | - | - |
+|     40 | Storage on Land             | X | - | X | X | - | - |
+|     41 | Land Area                   | X | - | X | X | - | - |
+|     42 | Building                    | X | - | X | X | - | - |
+|     43 | Pipe / Conduit              | X | - | X | - | - | - |
+|     44 | Remediation Treatment Plant | X | X | - | X | - | - |
 
 ### 5.3.9. Allowed Subtypes per (Measurement Point) Type
 
@@ -583,41 +581,41 @@ The `Subtype` (`SC1196`) that may be assigned to a `Measurement Point` (`SC1195`
 
 Subtypes 8 `B#`, 9 `B#_SKRÅ` and 10 `B#_STYRET` are used on measurement points that originate at GEUS. A `Measurement Point` with one of these subtypes cannot be created in Mimer.
 
-| SC1196 | Subtype   | Without Reference (SC1195:1) | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) | Borehole (SC1195:7) |
-| -----: | --------- | :--------------------------: | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: | :-----------------: |
-|      1 | TH_F#     |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
-|      2 | TH_L#     |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
-|      3 | TH_VV#    |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
-|      4 | TH_I#     |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
-|      5 | DEP#      |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|      6 | A#        |              X               |        X         |         X          |        -        |        -        |           -            |          -          |
-|      7 | F#        |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
-|      8 | B#        |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
-|      9 | B#_SKRÅ   |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
-|     10 | B#_STYRET |              -               |        X         |         -          |        -        |        -        |           X            |          X          |
-|     11 | BLIND#    |              X               |        -         |         X          |        -        |        -        |           -            |          -          |
-|     12 | BP#       |              -               |        X         |         -          |        X        |        X        |           -            |          -          |
-|     13 | KP#       |              -               |        X         |         -          |        X        |        -        |           -            |          -          |
-|     14 | OPL#      |              X               |        X         |         -          |        -        |        X        |           -            |          -          |
-|     15 | JP#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|     16 | O#        |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|     17 | OBL#      |              -               |        -         |         -          |        X        |        X        |           -            |          -          |
-|     18 | MP#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|     19 | PL#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|     20 | IL#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|     21 | ILREF#    |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
-|     22 | LS#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|     23 | UL#       |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
-|     24 | ULREF#    |              -               |        X         |         X          |        -        |        -        |           -            |          -          |
-|     25 | VA#       |              X               |        X         |         -          |        X        |        X        |           -            |          -          |
-|     26 | PV#       |              -               |        X         |         -          |        -        |        -        |           X            |          -          |
-|     27 | SK#       |              X               |        X         |         -          |        X        |        X        |           -            |          -          |
-|     28 | SP#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
-|     29 | SL#       |              -               |        X         |         -          |        X        |        X        |           -            |          -          |
-|     30 | BF#       |              -               |        X         |         -          |        X        |        X        |           -            |          -          |
-|     31 | BA#       |              X               |        X         |         X          |        -        |        X        |           -            |          -          |
-|     32 | M#        |              X               |        X         |         X          |        X        |        X        |           X            |          -          |
-|     33 | GR#       |              -               |        X         |         -          |        -        |        -        |           -            |          -          |
+| SC1196 | Subtype   | Point (SC1195:2) | Address (SC1195:3) | Line (SC1195:4) | Area (SC1195:5) | Well Intake (SC1195:6) | Borehole (SC1195:7) |
+| -----: | --------- | :--------------: | :----------------: | :-------------: | :-------------: | :--------------------: | :-----------------: |
+|      1 | TH_F#     |        X         |         X          |        -        |        -        |           -            |          -          |
+|      2 | TH_L#     |        X         |         X          |        -        |        -        |           -            |          -          |
+|      3 | TH_VV#    |        X         |         X          |        -        |        -        |           -            |          -          |
+|      4 | TH_I#     |        X         |         X          |        -        |        -        |           -            |          -          |
+|      5 | DEP#      |        X         |         -          |        -        |        -        |           -            |          -          |
+|      6 | A#        |        X         |         X          |        -        |        -        |           -            |          -          |
+|      7 | F#        |        X         |         -          |        -        |        -        |           X            |          X          |
+|      8 | B#        |        X         |         -          |        -        |        -        |           X            |          X          |
+|      9 | B#_SKRÅ   |        X         |         -          |        -        |        -        |           X            |          X          |
+|     10 | B#_STYRET |        X         |         -          |        -        |        -        |           X            |          X          |
+|     11 | BLIND#    |        -         |         X          |        -        |        -        |           -            |          -          |
+|     12 | BP#       |        X         |         -          |        X        |        X        |           -            |          -          |
+|     13 | KP#       |        X         |         -          |        X        |        -        |           -            |          -          |
+|     14 | OPL#      |        X         |         -          |        -        |        X        |           -            |          -          |
+|     15 | JP#       |        X         |         -          |        -        |        -        |           -            |          -          |
+|     16 | O#        |        X         |         -          |        -        |        -        |           -            |          -          |
+|     17 | OBL#      |        -         |         -          |        X        |        X        |           -            |          -          |
+|     18 | MP#       |        X         |         -          |        -        |        -        |           -            |          -          |
+|     19 | PL#       |        X         |         -          |        -        |        -        |           -            |          -          |
+|     20 | IL#       |        X         |         -          |        -        |        -        |           -            |          -          |
+|     21 | ILREF#    |        X         |         X          |        -        |        -        |           -            |          -          |
+|     22 | LS#       |        X         |         -          |        -        |        -        |           -            |          -          |
+|     23 | UL#       |        X         |         X          |        -        |        -        |           -            |          -          |
+|     24 | ULREF#    |        X         |         X          |        -        |        -        |           -            |          -          |
+|     25 | VA#       |        X         |         -          |        X        |        X        |           -            |          -          |
+|     26 | PV#       |        X         |         -          |        -        |        -        |           X            |          -          |
+|     27 | SK#       |        X         |         -          |        X        |        X        |           -            |          -          |
+|     28 | SP#       |        X         |         -          |        -        |        -        |           -            |          -          |
+|     29 | SL#       |        X         |         -          |        X        |        X        |           -            |          -          |
+|     30 | BF#       |        X         |         -          |        X        |        X        |           -            |          -          |
+|     31 | BA#       |        X         |         X          |        -        |        X        |           -            |          -          |
+|     32 | M#        |        X         |         X          |        X        |        X        |           X            |          -          |
+|     33 | GR#       |        X         |         -          |        -        |        -        |           -            |          -          |
 
 ## 5.4. Owner (Ejer)
 
